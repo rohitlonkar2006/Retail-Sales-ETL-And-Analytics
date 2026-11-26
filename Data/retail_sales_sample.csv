@@ -1,0 +1,31 @@
+Order_ID,Order_Date,Product_Name,Category,Subcategory,Sales_Channel,City,Quantity,Unit_Price_INR,Discount_Rate,Payment_Mode
+ORD1001,2026-01-03,Wireless Mouse,Electronics,Accessories,Online,Pune,2,599,0.05,UPI
+ORD1002,2026-01-04,Notebook A5,Stationery,Notebooks,Store,Mumbai,5,80,0.0,Cash
+ORD1003,2026-01-05,Cotton T-Shirt,Clothing,Men,Online,Pune,3,499,0.1,Card
+ORD1004,2026-01-07,Water Bottle,Home & Kitchen,Kitchenware,Store,Nashik,2,299,0.0,UPI
+ORD1005,2026-01-10,Bluetooth Speaker,Electronics,Audio,Online,Mumbai,1,1899,0.05,Card
+ORD1006,2026-01-12,Ball Pen Pack,Stationery,Writing,Store,Pune,4,120,0.0,Cash
+ORD1007,2026-01-15,Running Shoes,Footwear,Sports,Online,Nagpur,1,2499,0.15,UPI
+ORD1008,2026-01-18,LED Bulb,Home & Kitchen,Lighting,Store,Pune,6,149,0.0,Cash
+ORD1009,2026-01-21,USB-C Cable,Electronics,Accessories,Online,Nashik,3,249,0.05,UPI
+ORD1010,2026-01-25,Jeans,Clothing,Men,Store,Mumbai,2,1199,0.1,Card
+ORD1011,2026-02-02,Office Chair,Furniture,Office,Online,Pune,1,5499,0.1,Card
+ORD1012,2026-02-04,Drawing Book,Stationery,Art,Store,Nagpur,3,150,0.0,Cash
+ORD1013,2026-02-08,Smartphone Stand,Electronics,Accessories,Online,Mumbai,2,399,0.05,UPI
+ORD1014,2026-02-11,Bedsheet,Home & Kitchen,Bedding,Store,Nashik,1,899,0.1,Card
+ORD1015,2026-02-14,Hoodie,Clothing,Men,Online,Pune,2,999,0.15,UPI
+ORD1016,2026-02-17,Table Lamp,Home & Kitchen,Lighting,Store,Mumbai,2,699,0.0,Cash
+ORD1017,2026-02-20,Keyboard,Electronics,Accessories,Online,Nagpur,1,1299,0.05,Card
+ORD1018,2026-02-23,School Bag,Accessories,Bags,Store,Pune,2,799,0.1,UPI
+ORD1019,2026-03-01,Yoga Mat,Sports,Fitness,Online,Mumbai,2,699,0.05,UPI
+ORD1020,2026-03-03,Sunglasses,Accessories,Fashion,Store,Nashik,1,999,0.1,Card
+ORD1021,2026-03-06,Power Bank,Electronics,Accessories,Online,Pune,2,1499,0.05,Card
+ORD1022,2026-03-09,Cooking Pan,Home & Kitchen,Cookware,Store,Nagpur,1,1299,0.0,Cash
+ORD1023,2026-03-12,Formal Shirt,Clothing,Men,Online,Mumbai,2,899,0.1,UPI
+ORD1024,2026-03-15,Marker Set,Stationery,Writing,Store,Pune,3,180,0.0,Cash
+ORD1025,2026-03-18,Desk Organizer,Stationery,Office,Online,Nashik,2,349,0.05,UPI
+ORD1026,2026-03-21,Casual Shoes,Footwear,Men,Store,Nagpur,1,1799,0.1,Card
+ORD1027,2026-03-24,Smart Watch,Electronics,Wearables,Online,Pune,1,2999,0.1,UPI
+ORD1028,2026-03-27,Curtains,Home & Kitchen,Home Decor,Store,Mumbai,2,799,0.05,Card
+ORD1029,2026-03-29,Sports Socks,Clothing,Sportswear,Online,Nashik,4,199,0.0,UPI
+ORD1030,2026-03-31,Travel Mug,Home & Kitchen,Kitchenware,Store,Pune,2,449,0.05,Cash
