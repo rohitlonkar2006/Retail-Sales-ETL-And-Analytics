@@ -20,6 +20,9 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+if "_sales_csv_uploader_generation" not in st.session_state:
+    st.session_state["_sales_csv_uploader_generation"] = 0
+
 st.markdown(
     """
     <style>
@@ -63,10 +66,19 @@ with st.sidebar:
         )
 
     navigation = st.radio("View", ["Overview", "Sales records"])
+    with st.form("clear_sales_form"):
+        confirm_clear = st.checkbox(
+            "I understand this permanently deletes all sales rows from this database."
+        )
+        clear_requested = st.form_submit_button("Clear all sales data")
+    if clear_requested and not confirm_clear:
+        st.warning("Confirm the deletion by checking the box above.")
+
     uploaded_files = st.file_uploader(
         "Upload sales CSV files",
         type=["csv"],
         accept_multiple_files=True,
+        key=f"sales_csv_uploader_{st.session_state['_sales_csv_uploader_generation']}",
     )
     refresh = st.button("Refresh dashboard", use_container_width=True)
     if refresh:
@@ -75,6 +87,14 @@ with st.sidebar:
 try:
     with st.spinner("Connecting to PostgreSQL and preparing sales data..."):
         database.initialize_database(config)
+        if clear_requested and confirm_clear:
+            deleted = database.clear_sales(config)
+            st.session_state["_sales_csv_uploader_generation"] += 1
+            st.session_state["_sales_clear_message"] = (
+                f"Deleted {deleted:,} sales rows from database '{config['database']}'. "
+                "Uploading the same CSV again will add its rows back."
+            )
+            st.rerun()
         if uploaded_files:
             frames = [
                 etl.extract_csv(uploaded_file, uploaded_file.name)
@@ -86,7 +106,10 @@ try:
             else:
                 inserted = database.insert_sales(config, uploaded_sales)
                 st.sidebar.success(f"Loaded {inserted:,} new orders.")
-        elif database.count_sales(config) == 0:
+        elif (
+            database.count_sales(config) == 0
+            and not database.sample_data_is_disabled(config)
+        ):
             sample_path = Path(__file__).parent / "Data" / "retail_sales_sample.csv"
             sample_sales = etl.transform_sales(etl.extract_csv(sample_path, sample_path.name))
             inserted = database.insert_sales(config, sample_sales)
@@ -96,6 +119,9 @@ try:
 except (psycopg2.Error, OSError, ValueError, pd.errors.ParserError) as error:
     show_connection_error(error)
     st.stop()
+
+if clear_message := st.session_state.pop("_sales_clear_message", None):
+    st.sidebar.success(clear_message)
 
 if not options["dates"]:
     st.warning("No sales records are available. Upload a CSV file to begin.")

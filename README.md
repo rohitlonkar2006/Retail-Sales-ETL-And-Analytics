@@ -11,6 +11,7 @@ queries filtered business metrics directly from the database.
 - Interactive date, category, city, payment-mode, and sales-channel filters
 - KPI cards and six Plotly charts
 - Detailed filtered sales table and CSV download
+- Confirmed option to clear all sales rows from the selected database
 - Included sample data is automatically loaded when the orders table is empty
 
 ## Project layout
@@ -59,6 +60,9 @@ On the first run, the app creates the configured database (if needed), creates
 the `retail_sales_orders` table, and imports `Data/retail_sales_sample.csv` if
 the table has no orders. Uploads are cleaned before being inserted. Existing
 orders with the same `Order_ID` are skipped.
+Use **Clear all sales data** in the sidebar to delete every sales row in the
+selected database. The action requires confirmation and disables automatic
+sample-data loading for that database, so cleared data is not silently restored.
 
 ## ETL rules
 

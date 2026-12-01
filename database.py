@@ -11,6 +11,7 @@ from psycopg2.extras import execute_values
 
 
 TABLE_NAME = "retail_sales_orders"
+STATE_TABLE_NAME = "retail_sales_app_state"
 
 
 def get_database_config() -> dict[str, str | int]:
@@ -99,6 +100,21 @@ def initialize_database(config: dict[str, str | int]) -> None:
                     sql.Identifier(TABLE_NAME),
                 )
             )
+            cursor.execute(
+                sql.SQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS {} (
+                        state_id SMALLINT PRIMARY KEY CHECK (state_id = 1),
+                        sample_data_disabled BOOLEAN NOT NULL DEFAULT FALSE
+                    )
+                    """
+                ).format(sql.Identifier(STATE_TABLE_NAME))
+            )
+            cursor.execute(
+                sql.SQL(
+                    "INSERT INTO {} (state_id) VALUES (1) ON CONFLICT (state_id) DO NOTHING"
+                ).format(sql.Identifier(STATE_TABLE_NAME))
+            )
 
 
 def insert_sales(config: dict[str, str | int], sales: pd.DataFrame) -> int:
@@ -128,3 +144,33 @@ def count_sales(config: dict[str, str | int]) -> int:
                 sql.SQL("SELECT COUNT(*) FROM {}").format(sql.Identifier(TABLE_NAME))
             )
             return int(cursor.fetchone()[0])
+
+
+def clear_sales(config: dict[str, str | int]) -> int:
+    """Delete all sales and prevent the sample dataset from being loaded again."""
+    with connection(config) as conn:
+        with conn.cursor() as cursor:
+            cursor.execute(sql.SQL("DELETE FROM {}").format(sql.Identifier(TABLE_NAME)))
+            deleted = cursor.rowcount
+            cursor.execute(
+                sql.SQL(
+                    "UPDATE {} SET sample_data_disabled = TRUE WHERE state_id = 1"
+                ).format(
+                    sql.Identifier(STATE_TABLE_NAME)
+                )
+            )
+            return deleted
+
+
+def sample_data_is_disabled(config: dict[str, str | int]) -> bool:
+    with connection(config) as conn:
+        with conn.cursor() as cursor:
+            cursor.execute(
+                sql.SQL(
+                    "SELECT sample_data_disabled FROM {} WHERE state_id = 1"
+                ).format(sql.Identifier(STATE_TABLE_NAME))
+            )
+            result = cursor.fetchone()
+            if result is None:
+                raise RuntimeError("Sales database state has not been initialized.")
+            return bool(result[0])
